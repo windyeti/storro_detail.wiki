@@ -2,7 +2,7 @@
 time: _smoke twice_ <br/>
 **ruby 2.4.4, rails: 5.0.7.2**
 
-**1. application.js**
+**1. _application.js_**
 ```
 //= require jquery
 //= require jquery_ujs
@@ -15,16 +15,16 @@ var App = App || {};
 App.cable = ActionCable.createConsumer();
 ```
 
-**2. routes.rb**
+**2. _routes.rb_**
 ```mount ActionCable.server => '/cable'```
 
-**3. application.html.erb**
+**3. _application.html.erb_**
 ```<%= action_cable_meta_tag %>```
 
 **4. Create Channel**
-```r g channel HardJob``
+```r g channel HardJob```
 
-#/jobs/hard_job.rb
+_#/jobs/hard_job.rb_
 
 ```
 class HardJob < ApplicationJob

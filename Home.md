@@ -1,8 +1,8 @@
 ## ActionCable <-- --> ActiveJob
-time read: _smoke twice_ <br/>
+time: _smoke twice_ <br/>
 **ruby 2.4.4, rails: 5.0.7.2**
 
-**1. #application.js**
+**1. application.js**
 ```
 //= require jquery
 //= require jquery_ujs
@@ -14,3 +14,26 @@ time read: _smoke twice_ <br/>
 var App = App || {};
 App.cable = ActionCable.createConsumer();
 ```
+
+**2. routes.rb**
+```mount ActionCable.server => '/cable'```
+
+**3. application.html.erb**
+```<%= action_cable_meta_tag %>```
+
+**4. Create Channel**
+```r g channel HardJob``
+
+#/jobs/hard_job.rb
+
+```
+class HardJob < ApplicationJob
+  queue_as :default
+
+  def perform(process_name)
+    # some hard code
+    ActionCable.server.broadcast 'finish_process', {process_name: process_name}
+  end
+end
+```
+

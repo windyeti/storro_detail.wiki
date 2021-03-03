@@ -2,7 +2,7 @@
 time: _smoke twice_ <br/>
 **ruby 2.4.4, rails: 5.0.7.2**
 
-**1. _application.js_**
+**1. _#application.js_**
 ```
 //= require jquery
 //= require jquery_ujs
@@ -15,10 +15,10 @@ var App = App || {};
 App.cable = ActionCable.createConsumer();
 ```
 
-**2. _routes.rb_**
+**2. _#routes.rb_**
 ```mount ActionCable.server => '/cable'```
 
-**3. _application.html.erb_**
+**3. _#application.html.erb_**
 ```<%= action_cable_meta_tag %>```
 
 **4. Create Channel**
@@ -34,7 +34,21 @@ class NotificationChannel < ApplicationCable::Channel
 end
 ```
 
-**444444. Create Job**
+**5. _#assets/javascript/notification.js_**
+```
+$(document).on('turbolinks:load', function() {
+  App.cable.subscriptions.create({channel: 'NotificationChannel'}, {
+    connected: function() {
+      this.perform('follow')
+    },
+    received: function(data) {
+      $('.process_start').remove();
+      $('body').prepend("<div>>>>>>>>>>>>>> ЗАКОНЧЕН " + data.process_name +"<<<<<<<<<<<<<<<<<<<<<</div>")
+    }
+  });
+});
+```
+**6. Create Job**
 ```r g job Hard```
 
 _#/jobs/hard_job.rb_
@@ -49,4 +63,14 @@ class HardJob < ApplicationJob
   end
 end
 ```
+_ActionCable.server.broadcast_ может быть запущен из Модели, Контроллера, Сервиса
 
+**7. _#config/environments/production_**
+```
+  config.action_cable.url = 'ws://104.xxx.xx.xxx/cable'
+  config.action_cable.allowed_request_origins = [ 'http://104.xxx.xx.xxx', 'https://104.xxx.xx.xxx' ]
+```
+**_#config/environments/development_**
+```
+config.action_cable.allowed_request_origins =  ['http://localhost:3000', 'http://127.0.0.1:3000']
+```

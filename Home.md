@@ -21,7 +21,7 @@ App.cable = ActionCable.createConsumer();
 **3. _application.html.erb_**
 ```<%= action_cable_meta_tag %>```
 
-**4. Create Job**
+**444444. Create Job**
 ```r g channel HardJob```
 
 _#/jobs/hard_job.rb_

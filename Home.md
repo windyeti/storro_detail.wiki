@@ -74,3 +74,52 @@ _ActionCable.server.broadcast_ может быть запущен из Моде�
 ```
 config.action_cable.allowed_request_origins =  ['http://localhost:3000', 'http://127.0.0.1:3000']
 ```
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Возможная настройка Nginx
+**_sudo vim /etc/nginx/sites-available/default_**
+
+```
+upstream app {
+server unix:/tmp/unicorn.NAME_YOUR_APP.sock fail_timeout=0;
+}
+server {
+listen 80;
+
+access_log /var/log/nginx/access.log;
+error_log /var/log/nginx/error.log;
+large_client_header_buffers 8 32k;
+
+server_name localhost;
+root /var/www/NAME_YOUR_APP/current/public;
+try_files $uri/index.html $uri @app;
+
+location @app {
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-NginX-Proxy true;
+proxy_buffers 8 32k;
+proxy_buffer_size 64k;
+
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header Host $http_host;
+proxy_redirect off;
+proxy_pass http://app;
+}
+
+# enables WS support
+
+location /cable {
+
+proxy_pass http://app;
+proxy_http_version 1.1;
+proxy_set_header Upgrade websocket;
+proxy_set_header Connection Upgrade;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+
+error_page 500 502 503 504 /500.html;
+client_max_body_size 4G;
+keepalive_timeout 10;
+}
+```
+

@@ -1,7 +1,7 @@
 ## ActionCable <-- --> ActiveJob
-time read: _smoke twice_
+time read: _smoke twice_ <br/>
 **1. #application.js**
-```
+`
 //= require jquery
 //= require jquery_ujs
 //= require turbolinks
@@ -11,4 +11,4 @@ time read: _smoke twice_
 
 var App = App || {};
 App.cable = ActionCable.createConsumer();
-```
+`

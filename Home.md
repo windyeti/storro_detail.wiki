@@ -21,8 +21,21 @@ App.cable = ActionCable.createConsumer();
 **3. _application.html.erb_**
 ```<%= action_cable_meta_tag %>```
 
+**4. Create Channel**
+
+```r g channel Notification```
+
+_#/channel/notification_channel.rb_
+```
+class NotificationChannel < ApplicationCable::Channel
+  def follow
+    stream_from "finish_process"
+  end
+end
+```
+
 **444444. Create Job**
-```r g channel HardJob```
+```r g job Hard```
 
 _#/jobs/hard_job.rb_
 

@@ -3,7 +3,7 @@ time: _smoke twice_ <br/>
 **ruby 2.4.4, rails: 5.0.7.2**
 
 **0. _кнопка для вызова метода_**
-```remote: true```
+```remote: true``` <br>
 **_#view.js.erb_**
 ```$('body').prepend('<div class="process_start"> ====>>>> PROCESS START <<<<=====</div>')```
 

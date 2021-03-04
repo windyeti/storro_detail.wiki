@@ -1,4 +1,4 @@
-## ActionCable <-- --> ActiveJob
+## Получение сообщений об окончании бекграундного процесса
 time: _smoke twice_ <br/>
 **ruby 2.4.4, rails: 5.0.7.2**
 

@@ -11,7 +11,7 @@ time: _smoke twice_ <br/>
 ```
 //= require jquery
 //= require jquery_ujs
-//= require turbolinks
+//= require turbolinks # можно и без turbolinks ===>>>> $(document).ready(function() {})
 //= require action_cable
 //= require_self
 //= require_tree .

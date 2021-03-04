@@ -81,6 +81,8 @@ class HardJob < ApplicationJob
 end
 ```
 _ActionCable.server.broadcast_ может быть запущен из Модели, Контроллера, Сервиса
+в нашем случае он помещен в метод HardJob#perform,
+который вызывается в коде ```HardJob.perform_later```
 
 **7. _#config/environments/production_**
 ```
@@ -92,7 +94,7 @@ _ActionCable.server.broadcast_ может быть запущен из Моде�
 config.action_cable.allowed_request_origins =  ['http://localhost:3000', 'http://127.0.0.1:3000']
 ```
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Возможная настройка Nginx
+Настройка Nginx
 **_sudo vim /etc/nginx/sites-available/default_**
 
 ```

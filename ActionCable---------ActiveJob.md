@@ -21,14 +21,16 @@ App.cable = ActionCable.createConsumer();
 ```
 
 **2. _#config/cable.yml_**
-```development:
+```
+development:
   adapter: postgresql
 
 test:
   adapter: postgresql
 
 production:
-  adapter: postgresql```
+  adapter: postgresql
+```
 
 **2. _#routes.rb_**
 ```mount ActionCable.server => '/cable'```

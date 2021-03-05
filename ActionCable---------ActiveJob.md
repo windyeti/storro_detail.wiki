@@ -93,8 +93,9 @@ _ActionCable.server.broadcast_ может быть запущен из Моде�
 ```
 config.action_cable.allowed_request_origins =  ['http://localhost:3000', 'http://127.0.0.1:3000']
 ```
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Настройка Nginx
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ <br>
+Настройка Nginx <br>
+у меня заработало только с ней <br>
 **_sudo vim /etc/nginx/sites-available/default_**
 
 ```
